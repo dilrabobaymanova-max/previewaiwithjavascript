@@ -49,7 +49,10 @@ app.use('/', require('./routes_seller'));
 app.use('/', require('./routes_furniture'));
 app.use('/', require('./routes_customer'));
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+// Faqat lokal dev uchun listen
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+}
 
 module.exports = app;
